@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maafin Aku Ya?</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #ffd6e7, #ffe9d6, #d6eaff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      color: #4a2c3a;
+      text-align: center;
+    }
+    .card {
+      max-width: 520px;
+      width: 100%;
+      background: rgba(255,255,255,.85);
+      border-radius: 28px;
+      padding: 38px 28px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.12);
+    }
+    h1 { font-size: 30px; margin-bottom: 12px; }
+    p { line-height: 1.7; margin-bottom: 14px; }
+    .heart { font-size: 48px; margin-bottom: 14px; }
+    .message { font-size: 17px; }
+    .buttons { margin-top: 24px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    button {
+      border: none;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .15s ease, opacity .15s ease;
+    }
+    .yes { background: #ff5c8a; color: #fff; }
+    .no { background: #fff; color: #ff5c8a; border: 2px solid #ff5c8a; }
+    button:hover { transform: translateY(-2px); }
+    .hidden { display: none; }
+    .final {
+      font-size: 20px;
+      font-weight: 700;
+      color: #d6336c;
+      margin-top: 18px;
+    }
+    .small { font-size: 13px; opacity: .75; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="heart">💌</div>
+    <h1>Maafin aku ya?</h1>
+    <p class="message">
+      sayanggg maaf yaa aku kemarin engga ngabarin kamu, kemaren aku ada lomba lagi terus kalah 
+      ntar kalo kamu mau liat essaynya aku kirim, dan aku mau minta maaf karena engga komunikasi sama kamu.
+      I LOVE YOU SAYAAANG.
+    </p>
+    <p>
+      Aku kangen banget sama kamu. Maaf ya,
+      kalo kamu marah bilang yaaaa. I LOVE YOUUU SAYAAANG.
+    </p>
+
+    <div class="buttons">
+      <button class="yes" onclick="maafin()">Maafin aku 🥺</button>
+      <button class="no" onclick="tolak()">Masih marah</button>
+    </div>
+
+    <div id="hasil" class="hidden">
+      <div class="final"> Makasih ya, sayang. engga aku ulangin, jadi kamu beneran udah engga marah kan?. ❤️</div>
+    </div>
+
+    <p class="small">Dibuat khusus buat kamu, dari aku yang minta maaf (.</p>
+  </main>
+
+  <script>
+    let attempts = 0;
+    const messages = [
+      "Eits, coba lagi dong 🥺",
+      "Sayaaang, maafin akuuuuuuuuuuuu, aku telfon yaa? 😭",
+      "SAYAAANG, aku ada tebak tebakan, makanan apa yang bisa buat perempuan cantik bingung🤍",
+      "kalo mau tau jawabannya chat aku dulu, I LOVE YOU SAYAANG 🥹"
+    ];
+
+    function maafin() {
+      document.getElementById("hasil").classList.remove("hidden");
+      document.querySelector(".buttons").classList.add("hidden");
+    }
+
+    function emoh() {
+      alert(messages[attempts % messages.length]);
+      attempts++;
+    }
+  </script>
+</body>
+</html>

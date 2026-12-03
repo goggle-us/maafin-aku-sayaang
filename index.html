@@ -6,14 +6,14 @@
 <title>Buat pacarku 💌</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{height:100%}
+  html,body{min-height:100%}
   body{
     font-family:"Segoe UI",system-ui,sans-serif;
     background:linear-gradient(120deg,#ff9a9e,#fad0c4,#fbc2eb,#a6c1ee);
     background-size:300% 300%;
     animation:bg 12s ease infinite;
     display:flex;align-items:center;justify-content:center;
-    padding:20px;color:#5a2a3f;overflow:hidden;
+    min-height:100vh;padding:20px;color:#5a2a3f;overflow-x:hidden;
   }
   @keyframes bg{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
   .float{position:fixed;bottom:-40px;font-size:22px;opacity:.8;pointer-events:none;animation:up linear forwards;z-index:0}
@@ -68,6 +68,11 @@
   .promise.done .box{background:#ff5c8a}
   .final-text{font-size:24px;font-weight:800;color:#d6336c;margin:10px 0}
   canvas{position:fixed;inset:0;pointer-events:none;z-index:5}
+  .galeri{display:none;position:fixed;inset:0;z-index:10;overflow-y:auto;padding:24px 16px;background:#fff0f5;text-align:center}
+  .galeri.buka{display:block}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:480px;margin:16px auto}
+  .foto{aspect-ratio:1;border-radius:16px;background:#ffe3ec;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:40px}
+  .foto img{width:100%;height:100%;object-fit:cover}
 </style>
 </head>
 <body>
@@ -128,17 +133,22 @@
     <p id="penutup"></p>
     <div class="btns">
       <button class="primary" onclick="boom()">Meledakkan cinta 🎉</button>
-      <button class="ghost" onclick="location.href='galeri.html'">Lihat galeri kita 📸</button>
+      <button class="ghost" onclick="document.getElementById('galeri').classList.add('buka')">Lihat galeri kita 📸</button>
     </div>
   </div>
 
   <div class="dots" id="dots"></div>
 </div>
 
+<div class="galeri" id="galeri">
+  <h1>Galeri kita 📸</h1>
+  <div class="grid" id="grid"></div>
+  <button class="primary" onclick="document.getElementById('galeri').classList.remove('buka')">Kembali 💌</button>
+</div>
+
 <script>
 /* ===== KONFIGURASI ===== */
 const NAMA_DIA  = "Sayang";
-const NAMA_KAMU = "Aku";
 const PESAN = `Aku tahu aku salah karena nggak ngabarin kamu. Kemarin ada suatu hal, dan rencananya aku mau cerita ke kamu. Maaf ya sayaaang.`;
 const ALASAN = [
   `Karena kamu cantik 🌷`,
@@ -149,9 +159,11 @@ const ALASAN = [
 const JANJI = [
   `Aku usahain nggak gini lagi 📱`,
   `Kalau sibuk, aku tetep kasih kabar ⏰`,
-  `Kalau kamu marah, muak, atau benci, bilang yaaaaaaa 💞`
+  `Kalau kamu marah, bilang yaaaaaaa 💞`
 ];
 const PENUTUP = `Makasih ya sayaang, maaf kalau webnya jelek. I LOVE YOU CANTIKKK. Dari aku, pacar kamu ❤️`;
+/* Nama file foto, taruh di folder yang sama dengan index.html */
+const FOTO = ["foto1.jpg","foto2.jpg","foto3.jpg","foto4.jpg","foto5.jpg","foto6.jpg"];
 /* ======================= */
 
 const steps=[...document.querySelectorAll(".step")];
@@ -159,6 +171,15 @@ let cur=0;
 document.querySelectorAll(".nama").forEach(e=>e.textContent=NAMA_DIA);
 document.getElementById("pesan").textContent=PESAN;
 document.getElementById("penutup").textContent=PENUTUP;
+
+FOTO.forEach(nama=>{
+  const box=document.createElement("div");box.className="foto";
+  const img=document.createElement("img");img.alt="Foto kita";
+  img.onerror=()=>{box.textContent="💗"};
+  img.src=nama;
+  box.appendChild(img);
+  document.getElementById("grid").appendChild(box);
+});
 
 const dots=document.getElementById("dots");
 steps.forEach(()=>{const d=document.createElement("div");d.className="dot";dots.appendChild(d)});
@@ -169,7 +190,7 @@ function go(n){
   steps[cur].classList.remove("active");
   cur=n;steps[cur].classList.add("active");updateDots();
   heartBurst(8);
-  if(cur===steps.length-1)boom();
+  if(cur===steps.length-1){noBtn.remove();boom()}
 }
 function next(){if(cur<steps.length-1)go(cur+1)}
 
@@ -206,59 +227,3 @@ const noTexts=["Masih marah 😤","Yakin? 🥺","Kamu mau kebab? 😭","Mau chee
 let noCount=0,yesScale=1;
 function runAway(e){
   if(e)e.preventDefault();
-  noCount++;
-  noBtn.textContent=noTexts[noCount%noTexts.length];
-  yesScale=Math.min(yesScale+0.18,2);
-  yesBtn.style.transform=`scale(${yesScale})`;
-  noBtn.style.position="fixed";
-  const x=Math.random()*(innerWidth-noBtn.offsetWidth-20)+10;
-  const y=Math.random()*(innerHeight-noBtn.offsetHeight-20)+10;
-  noBtn.style.left=x+"px";noBtn.style.top=y+"px";noBtn.style.zIndex=20;
-  document.getElementById("noHint").textContent=`Sudah ${noCount}x mencoba menolak 😄`;
-}
-noBtn.addEventListener("mouseenter",runAway);
-noBtn.addEventListener("touchstart",runAway,{passive:false});
-noBtn.addEventListener("click",runAway);
-
-function heartBurst(n=6){
-  const em=["💖","💗","💕","💘","🌸","✨","💞"];
-  for(let i=0;i<n;i++){
-    const h=document.createElement("div");
-    h.className="float";h.textContent=em[Math.floor(Math.random()*em.length)];
-    h.style.left=Math.random()*100+"vw";
-    h.style.fontSize=(18+Math.random()*24)+"px";
-    h.style.animationDuration=(4+Math.random()*4)+"s";
-    document.body.appendChild(h);
-    setTimeout(()=>h.remove(),8500);
-  }
-}
-setInterval(()=>heartBurst(1),900);
-
-const cv=document.getElementById("confetti"),ctx=cv.getContext("2d");
-function resize(){cv.width=innerWidth;cv.height=innerHeight}
-resize();addEventListener("resize",resize);
-let parts=[],running=false;
-function boom(){
-  const colors=["#ff5c8a","#ff8e53","#ffd166","#a6c1ee","#fbc2eb","#ffffff"];
-  for(let i=0;i<160;i++){
-    parts.push({x:innerWidth/2,y:innerHeight/2,
-      vx:(Math.random()-.5)*16,vy:(Math.random()-.9)*16,
-      s:4+Math.random()*7,c:colors[Math.floor(Math.random()*colors.length)],
-      r:Math.random()*6,vr:(Math.random()-.5)*.4,life:140+Math.random()*60});
-  }
-  heartBurst(20);
-  if(!running){running=true;loop()}
-}
-function loop(){
-  ctx.clearRect(0,0,cv.width,cv.height);
-  parts.forEach(p=>{
-    p.x+=p.vx;p.y+=p.vy;p.vy+=.28;p.r+=p.vr;p.life--;
-    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);
-    ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);ctx.restore();
-  });
-  parts=parts.filter(p=>p.life>0&&p.y<innerHeight+30);
-  if(parts.length)requestAnimationFrame(loop);else running=false;
-}
-</script>
-</body>
-</html>

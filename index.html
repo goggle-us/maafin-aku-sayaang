@@ -1,101 +1,267 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maafin Aku Ya?</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      min-height: 100vh;
-      font-family: "Segoe UI", sans-serif;
-      background: linear-gradient(135deg, #ffd6e7, #ffe9d6, #d6eaff);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      color: #4a2c3a;
-      text-align: center;
-    }
-    .card {
-      max-width: 520px;
-      width: 100%;
-      background: rgba(255,255,255,.85);
-      border-radius: 28px;
-      padding: 38px 28px;
-      box-shadow: 0 20px 50px rgba(0,0,0,.12);
-    }
-    h1 { font-size: 30px; margin-bottom: 12px; }
-    p { line-height: 1.7; margin-bottom: 14px; }
-    .heart { font-size: 48px; margin-bottom: 14px; }
-    .message { font-size: 17px; }
-    .buttons { margin-top: 24px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    button {
-      border: none;
-      padding: 14px 22px;
-      border-radius: 999px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform .15s ease, opacity .15s ease;
-    }
-    .yes { background: #ff5c8a; color: #fff; }
-    .no { background: #fff; color: #ff5c8a; border: 2px solid #ff5c8a; }
-    button:hover { transform: translateY(-2px); }
-    .hidden { display: none; }
-    .final {
-      font-size: 20px;
-      font-weight: 700;
-      color: #d6336c;
-      margin-top: 18px;
-    }
-    .small { font-size: 13px; opacity: .75; margin-top: 20px; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Buat pacarku 💌</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    font-family:"Segoe UI",system-ui,sans-serif;
+    background:linear-gradient(120deg,#ff9a9e,#fad0c4,#fbc2eb,#a6c1ee);
+    background-size:300% 300%;
+    animation:bg 12s ease infinite;
+    display:flex;align-items:center;justify-content:center;
+    padding:20px;color:#5a2a3f;overflow:hidden;
+  }
+  @keyframes bg{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  .float{position:fixed;bottom:-40px;font-size:22px;opacity:.8;pointer-events:none;animation:up linear forwards;z-index:0}
+  @keyframes up{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+  .card{
+    position:relative;z-index:2;width:100%;max-width:480px;min-height:420px;
+    background:rgba(255,255,255,.82);backdrop-filter:blur(10px);
+    border-radius:32px;padding:34px 26px;text-align:center;
+    box-shadow:0 25px 60px rgba(120,30,70,.25);
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    animation:pop .6s ease;
+  }
+  @keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+  .step{display:none;width:100%;animation:fade .6s ease}
+  .step.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .emoji{font-size:64px;margin-bottom:12px;display:inline-block}
+  .beat{animation:beat 1.2s infinite}
+  @keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+  h1{font-size:28px;margin-bottom:12px}
+  p{line-height:1.7;margin-bottom:14px;font-size:16.5px}
+  .btns{margin-top:18px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative;min-height:56px}
+  button{
+    border:none;border-radius:999px;padding:14px 26px;font-size:16px;font-weight:700;
+    cursor:pointer;transition:transform .15s,box-shadow .15s;font-family:inherit
+  }
+  .primary{background:linear-gradient(135deg,#ff5c8a,#ff8e53);color:#fff;box-shadow:0 8px 20px rgba(255,92,138,.4)}
+  .ghost{background:#fff;color:#ff5c8a;border:2px solid #ff5c8a}
+  button:hover{transform:translateY(-2px) scale(1.04)}
+  .envelope{font-size:110px;cursor:pointer;animation:beat 1.4s infinite;user-select:none}
+  .hint{font-size:14px;opacity:.7}
+  .reasons{display:grid;gap:10px;margin:14px 0}
+  .reason{
+    background:#fff;border-radius:16px;padding:12px 14px;text-align:left;font-size:15px;
+    box-shadow:0 4px 12px rgba(0,0,0,.08);opacity:0;transform:translateX(-20px);
+    transition:.5s;
+  }
+  .reason.show{opacity:1;transform:none}
+  .dots{display:flex;gap:7px;justify-content:center;margin-top:18px}
+  .dot{width:9px;height:9px;border-radius:50%;background:#f3b6cb;transition:.3s}
+  .dot.on{background:#ff5c8a;transform:scale(1.4)}
+  .promise{
+    display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;
+    padding:12px 14px;margin:8px 0;text-align:left;cursor:pointer;
+    box-shadow:0 4px 12px rgba(0,0,0,.08);transition:.2s;font-size:15px
+  }
+  .promise .box{
+    width:26px;height:26px;border-radius:8px;border:2px solid #ff5c8a;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;font-size:16px
+  }
+  .promise.done{background:#ffe3ec}
+  .promise.done .box{background:#ff5c8a}
+  .final-text{font-size:24px;font-weight:800;color:#d6336c;margin:10px 0}
+  canvas{position:fixed;inset:0;pointer-events:none;z-index:5}
+  #music{position:fixed;top:14px;right:14px;z-index:10;background:#fff;width:44px;height:44px;padding:0;font-size:20px}
+</style>
 </head>
 <body>
-  <main class="card">
-    <div class="heart">💌</div>
-    <h1>Maafin aku ya?</h1>
-    <p class="message">
-      sayanggg maaf yaa aku kemarin engga ngabarin kamu, kemaren aku ada lomba lagi terus kalah 
-      ntar kalo kamu mau liat essaynya aku kirim, dan aku mau minta maaf karena engga komunikasi sama kamu.
-      I LOVE YOU SAYAAANG.
-    </p>
-    <p>
-      Aku kangen banget sama kamu. Maaf ya,
-      kalo kamu marah bilang yaaaa. I LOVE YOUUU SAYAAANG.
-    </p>
 
-    <div class="buttons">
-      <button class="yes" onclick="maafin()">Maafin aku 🥺</button>
-      <button class="no" onclick="tolak()">Masih marah</button>
+<canvas id="confetti"></canvas>
+
+<div class="card">
+
+  <!-- 1. Amplop -->
+  <div class="step active" id="s1">
+    <div class="envelope" onclick="next()">💌</div>
+    <h1>Ada surat buat <span class=My GF></span></h1>
+    <p class="hint">Ketuk amplopnya ya 👆</p>
+  </div>
+
+  <!-- 2. Pesan -->
+  <div class="step" id="s2">
+    <div class="emoji beat">🥺</div>
+    <h1>Hai, <span class="sayaaang"></span>...</h1>
+    <p id="Aku sayaaang bnget sama kamu, banget banget banget, ntar aku ceritain sesuatu"></p>
+    <div class="btns"><button class="primary" onclick="next()">Lanjut baca 💭</button></div>
+  </div>
+
+  <!-- 3. Alasan -->
+  <div class="step" id="s3">
+    <div class="emoji">💗</div>
+    <h1>Alasan aku kangen kamu</h1>
+    <div class="karena aku emang kangen terus sama kamu, cuman waktu kemarin ada suatu hal yang hectic sama sesuatu" id="reasons"></div>
+    <div class="btns"><button class="primary" id="btnReasons" onclick="showReason()">I LOVE YOU SAYAAANG, aku janji dan bakal usahain biar engga kaya gini lagi ✨</button></div>
+  </div>
+
+  <!-- 4. Janji -->
+  <div class="step" id="s4">
+    <div class="emoji">🤝</div>
+    <h1>Janji aku ke kamu</h1>
+    <p class="hint">Ketuk tiap janji untuk menyetujuinya</p>
+    <div id="promises"></div>
+    <div class="btns"><button class="primary" id="btnPromise" onclick="next()" style="display:none">Aku janji! 🤞</button></div>
+  </div>
+
+  <!-- 5. Pertanyaan -->
+  <div class="step" id="s5">
+    <div class="emoji beat">🥹</div>
+    <h1>Jadi...<br>maafin aku ya?</h1>
+    <div class="btns" id="btnArea">
+      <button class="primary" id="yesBtn" onclick="next()">Iya, aku maafin 💖</button>
+      <button class="ghost" id="noBtn">Masih marah 😤</button>
     </div>
+    <p class="hint" id="noHint" style="margin-top:14px"></p>
+  </div>
 
-    <div id="hasil" class="hidden">
-      <div class="final"> Makasih ya, sayang. engga aku ulangin, jadi kamu beneran udah engga marah kan?. ❤️</div>
+  <!-- 6. Akhir -->
+  <div class="step" id="s6">
+    <div class="emoji beat">🥰</div>
+    <div class="final-text">YEAAAY! Makasih ya, <span class="nama"></span>! 💖</div>
+    <p id="penutup"></p>
+    <div class="btns">
+      <button class="primary" onclick="boom()">Meledakkan cinta 🎉</button>
     </div>
+  </div>
 
-    <p class="small">Dibuat khusus buat kamu, dari aku yang minta maaf (.</p>
-  </main>
+  <div class="dots" id="dots"></div>
+</div>
 
-  <script>
-    let attempts = 0;
-    const messages = [
-      "Eits, coba lagi dong 🥺",
-      "Sayaaang, maafin akuuuuuuuuuuuu, aku telfon yaa? 😭",
-      "SAYAAANG, aku ada tebak tebakan, makanan apa yang bisa buat perempuan cantik bingung🤍",
-      "kalo mau tau jawabannya chat aku dulu, I LOVE YOU SAYAANG 🥹"
-    ];
+<script>
+/* ===== KONFIGURASI: UBAH BAGIAN INI ===== */
+const NAMA_DIA  = "Sayang";
+const NAMA_KAMU = "Aku";
+const PESAN = `Aku tahu aku salah karena ngga ngabarin kamu. jadi kemaren ada suatu hal terus rencananya aku mau cerita ke kamu. Maaf ya sayaaang.`;
+const ALASAN = [
+  "Karena kamu cantik 🌷",
+  "Karena kamu baik 😆",
+  "Karena kamu lucu 🤍",
+  "Karena aku mau sama kamu selamanyaaaaa 🌈"
+];
+const JANJI = [
+  "Aku usahain engga gini lagi 📱",
+  "Kalau sibuk, aku tetep kasih kabar ⏰",
+  "Kalo kamu marah, muak, benci, bilang yaaaaaaa 💞"
+];
+const PENUTUP = makasih ya sayaang, maap kalo webnya jelek. I LOVE YOU CANTIKKK. Dari aku, pacar kamu ❤️`;
+/* ======================================== */
 
-    function maafin() {
-      document.getElementById("hasil").classList.remove("hidden");
-      document.querySelector(".buttons").classList.add("hidden");
-    }
+const steps=[...document.querySelectorAll(".step")];
+let cur=0;
+document.querySelectorAll(".nama").forEach(e=>e.textContent=NAMA_DIA);
+document.getElementById("pesan").textContent=PESAN;
+document.getElementById("penutup").textContent=PENUTUP;
 
-    function emoh() {
-      alert(messages[attempts % messages.length]);
-      attempts++;
-    }
-  </script>
+const dots=document.getElementById("dots");
+steps.forEach(()=>{const d=document.createElement("div");d.className="dot";dots.appendChild(d)});
+function updateDots(){[...dots.children].forEach((d,i)=>d.classList.toggle("on",i===cur))}
+updateDots();
+
+function go(n){
+  steps[cur].classList.remove("active");
+  cur=n;steps[cur].classList.add("active");updateDots();
+  heartBurst(8);
+  if(cur===steps.length-1)boom();
+}
+function next(){if(cur<steps.length-1)go(cur+1)}
+
+/* Alasan */
+const rBox=document.getElementById("reasons");
+ALASAN.forEach(t=>{const d=document.createElement("div");d.className="reason";d.textContent=t;rBox.appendChild(d)});
+let ri=0;
+function showReason(){
+  const items=rBox.children;
+  if(ri<items.length){items[ri].classList.add("show");ri++}
+  if(ri>=items.length){
+    const b=document.getElementById("btnReasons");
+    b.textContent="Lanjut 💌";b.onclick=next;
+  }else{
+    document.getElementById("btnReasons").textContent=`Alasan berikutnya (${ri}/${items.length})`;
+  }
+}
+
+/* Janji */
+const pBox=document.getElementById("promises");
+let doneCount=0;
+JANJI.forEach(t=>{
+  const d=document.createElement("div");d.className="promise";
+  d.innerHTML=`<div class="box"></div><span>${t}</span>`;
+  d.onclick=()=>{
+    if(d.classList.contains("done"))return;
+    d.classList.add("done");d.querySelector(".box").textContent="✓";
+    doneCount++;heartBurst(5);
+    if(doneCount===JANJI.length)document.getElementById("btnPromise").style.display="inline-block";
+  };
+  pBox.appendChild(d);
+});
+
+/* Tombol "Masih marah" kabur */
+const noBtn=document.getElementById("noBtn"),yesBtn=document.getElementById("yesBtn");
+const noTexts=["Masih marah 😤","Yakin? 🥺","kamu mau kebab? 😭","mau chesee cake?","Pencet yang pink aja yaaaaa 💖","Tombolnya ilang 😆"];
+let noCount=0,yesScale=1;
+function runAway(e){
+  if(e)e.preventDefault();
+  noCount++;
+  noBtn.textContent=noTexts[noCount%noTexts.length];
+  yesScale=Math.min(yesScale+0.18,2);
+  yesBtn.style.transform=`scale(${yesScale})`;
+  noBtn.style.position="fixed";
+  const x=Math.random()*(innerWidth-noBtn.offsetWidth-20)+10;
+  const y=Math.random()*(innerHeight-noBtn.offsetHeight-20)+10;
+  noBtn.style.left=x+"px";noBtn.style.top=y+"px";noBtn.style.zIndex=20;
+  document.getElementById("noHint").textContent=`Sudah ${noCount}x mencoba menolak 😄`;
+}
+noBtn.addEventListener("mouseenter",runAway);
+noBtn.addEventListener("touchstart",runAway,{passive:false});
+noBtn.addEventListener("click",runAway);
+
+/* Hati melayang */
+function heartBurst(n=6){
+  const em=["💖","💗","💕","💘","🌸","✨","💞"];
+  for(let i=0;i<n;i++){
+    const h=document.createElement("div");
+    h.className="float";h.textContent=em[Math.floor(Math.random()*em.length)];
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(18+Math.random()*24)+"px";
+    h.style.animationDuration=(4+Math.random()*4)+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),8500);
+  }
+}
+setInterval(()=>heartBurst(1),900);
+
+/* Confetti */
+const cv=document.getElementById("confetti"),ctx=cv.getContext("2d");
+function resize(){cv.width=innerWidth;cv.height=innerHeight}
+resize();addEventListener("resize",resize);
+let parts=[],running=false;
+function boom(){
+  const colors=["#ff5c8a","#ff8e53","#ffd166","#a6c1ee","#fbc2eb","#ffffff"];
+  for(let i=0;i<160;i++){
+    parts.push({x:innerWidth/2,y:innerHeight/2,
+      vx:(Math.random()-.5)*16,vy:(Math.random()-.9)*16,
+      s:4+Math.random()*7,c:colors[Math.floor(Math.random()*colors.length)],
+      r:Math.random()*6,vr:(Math.random()-.5)*.4,life:140+Math.random()*60});
+  }
+  heartBurst(20);
+  if(!running){running=true;loop()}
+}
+function loop(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  parts.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;p.vy+=.28;p.r+=p.vr;p.life--;
+    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);
+    ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);ctx.restore();
+  });
+  parts=parts.filter(p=>p.life>0&&p.y<innerHeight+30);
+  if(parts.length)requestAnimationFrame(loop);else running=false;
+}
+</script>
 </body>
 </html>

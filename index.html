@@ -68,7 +68,6 @@
   .promise.done .box{background:#ff5c8a}
   .final-text{font-size:24px;font-weight:800;color:#d6336c;margin:10px 0}
   canvas{position:fixed;inset:0;pointer-events:none;z-index:5}
-  #music{position:fixed;top:14px;right:14px;z-index:10;background:#fff;width:44px;height:44px;padding:0;font-size:20px}
 </style>
 </head>
 <body>
@@ -80,15 +79,16 @@
   <!-- 1. Amplop -->
   <div class="step active" id="s1">
     <div class="envelope" onclick="next()">💌</div>
-    <h1>Ada surat buat <span class=My GF></span></h1>
+    <h1>Ada surat buat <span class="nama"></span></h1>
     <p class="hint">Ketuk amplopnya ya 👆</p>
   </div>
 
   <!-- 2. Pesan -->
   <div class="step" id="s2">
     <div class="emoji beat">🥺</div>
-    <h1>Hai, <span class="sayaaang"></span>...</h1>
-    <p id="Aku sayaaang bnget sama kamu, banget banget banget, ntar aku ceritain sesuatu"></p>
+    <h1>Hai, <span class="nama"></span>...</h1>
+    <p>Aku sayaaang banget sama kamu, banget banget banget. Nanti aku ceritain sesuatu ya.</p>
+    <p id="pesan"></p>
     <div class="btns"><button class="primary" onclick="next()">Lanjut baca 💭</button></div>
   </div>
 
@@ -96,15 +96,16 @@
   <div class="step" id="s3">
     <div class="emoji">💗</div>
     <h1>Alasan aku kangen kamu</h1>
-    <div class="karena aku emang kangen terus sama kamu, cuman waktu kemarin ada suatu hal yang hectic sama sesuatu" id="reasons"></div>
-    <div class="btns"><button class="primary" id="btnReasons" onclick="showReason()">I LOVE YOU SAYAAANG, aku janji dan bakal usahain biar engga kaya gini lagi ✨</button></div>
+    <p>Aku emang kangen terus sama kamu, cuma kemarin ada suatu hal yang hectic.</p>
+    <div class="reasons" id="reasons"></div>
+    <div class="btns"><button class="primary" id="btnReasons" onclick="showReason()">Tampilkan alasan ✨</button></div>
   </div>
 
   <!-- 4. Janji -->
   <div class="step" id="s4">
     <div class="emoji">🤝</div>
     <h1>Janji aku ke kamu</h1>
-    <p class="hint">Ketuk tiap janji untuk menyetujuinya</p>
+    <p class="hint">I LOVE YOU SAYAAANG. Ketuk tiap janji untuk menyetujuinya</p>
     <div id="promises"></div>
     <div class="btns"><button class="primary" id="btnPromise" onclick="next()" style="display:none">Aku janji! 🤞</button></div>
   </div>
@@ -134,23 +135,23 @@
 </div>
 
 <script>
-/* ===== KONFIGURASI: UBAH BAGIAN INI ===== */
+/* ===== KONFIGURASI ===== */
 const NAMA_DIA  = "Sayang";
 const NAMA_KAMU = "Aku";
-const PESAN = `Aku tahu aku salah karena ngga ngabarin kamu. jadi kemaren ada suatu hal terus rencananya aku mau cerita ke kamu. Maaf ya sayaaang.`;
+const PESAN = `Aku tahu aku salah karena nggak ngabarin kamu. Kemarin ada suatu hal, dan rencananya aku mau cerita ke kamu. Maaf ya sayaaang.`;
 const ALASAN = [
-  "Karena kamu cantik 🌷",
-  "Karena kamu baik 😆",
-  "Karena kamu lucu 🤍",
-  "Karena aku mau sama kamu selamanyaaaaa 🌈"
+  `Karena kamu cantik 🌷`,
+  `Karena kamu baik 😆`,
+  `Karena kamu lucu 🤍`,
+  `Karena aku mau sama kamu selamanyaaaaa 🌈`
 ];
 const JANJI = [
-  "Aku usahain engga gini lagi 📱",
-  "Kalau sibuk, aku tetep kasih kabar ⏰",
-  "Kalo kamu marah, muak, benci, bilang yaaaaaaa 💞"
+  `Aku usahain nggak gini lagi 📱`,
+  `Kalau sibuk, aku tetep kasih kabar ⏰`,
+  `Kalau kamu marah, muak, atau benci, bilang yaaaaaaa 💞`
 ];
-const PENUTUP = makasih ya sayaang, maap kalo webnya jelek. I LOVE YOU CANTIKKK. Dari aku, pacar kamu ❤️`;
-/* ======================================== */
+const PENUTUP = `Makasih ya sayaang, maaf kalau webnya jelek. I LOVE YOU CANTIKKK. Dari aku, pacar kamu ❤️`;
+/* ======================= */
 
 const steps=[...document.querySelectorAll(".step")];
 let cur=0;
@@ -171,22 +172,20 @@ function go(n){
 }
 function next(){if(cur<steps.length-1)go(cur+1)}
 
-/* Alasan */
 const rBox=document.getElementById("reasons");
 ALASAN.forEach(t=>{const d=document.createElement("div");d.className="reason";d.textContent=t;rBox.appendChild(d)});
 let ri=0;
 function showReason(){
   const items=rBox.children;
   if(ri<items.length){items[ri].classList.add("show");ri++}
+  const b=document.getElementById("btnReasons");
   if(ri>=items.length){
-    const b=document.getElementById("btnReasons");
     b.textContent="Lanjut 💌";b.onclick=next;
   }else{
-    document.getElementById("btnReasons").textContent=`Alasan berikutnya (${ri}/${items.length})`;
+    b.textContent=`Alasan berikutnya (${ri}/${items.length})`;
   }
 }
 
-/* Janji */
 const pBox=document.getElementById("promises");
 let doneCount=0;
 JANJI.forEach(t=>{
@@ -201,9 +200,8 @@ JANJI.forEach(t=>{
   pBox.appendChild(d);
 });
 
-/* Tombol "Masih marah" kabur */
 const noBtn=document.getElementById("noBtn"),yesBtn=document.getElementById("yesBtn");
-const noTexts=["Masih marah 😤","Yakin? 🥺","kamu mau kebab? 😭","mau chesee cake?","Pencet yang pink aja yaaaaa 💖","Tombolnya ilang 😆"];
+const noTexts=["Masih marah 😤","Yakin? 🥺","Kamu mau kebab? 😭","Mau cheese cake? 🍰","Pencet yang pink aja yaaaaa 💖","Tombolnya ilang 😆"];
 let noCount=0,yesScale=1;
 function runAway(e){
   if(e)e.preventDefault();
@@ -221,7 +219,6 @@ noBtn.addEventListener("mouseenter",runAway);
 noBtn.addEventListener("touchstart",runAway,{passive:false});
 noBtn.addEventListener("click",runAway);
 
-/* Hati melayang */
 function heartBurst(n=6){
   const em=["💖","💗","💕","💘","🌸","✨","💞"];
   for(let i=0;i<n;i++){
@@ -236,7 +233,6 @@ function heartBurst(n=6){
 }
 setInterval(()=>heartBurst(1),900);
 
-/* Confetti */
 const cv=document.getElementById("confetti"),ctx=cv.getContext("2d");
 function resize(){cv.width=innerWidth;cv.height=innerHeight}
 resize();addEventListener("resize",resize);
